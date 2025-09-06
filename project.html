@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - Bruno Zoller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a1a;
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Navigation - Reused from main page */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 40px;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        /* Hero Section */
+        .project-hero {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+            margin-top: 90px;
+        }
+        
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent 0%, rgba(26, 26, 26, 0.8) 70%, rgba(26, 26, 26, 1) 100%);
+        }
+        
+        .hero-content {
+            padding: 60px;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .project-category {
+            color: #667eea;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+        
+        .project-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .project-subtitle {
+            font-size: 1.3rem;
+            color: #ccc;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .meta-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+        
+        .meta-value {
+            font-weight: 600;
+            color: white;
+        }
+        
+        /* Content Section */
+        .project-content {
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+        
+        .main-content h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-content p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar {
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 20px;
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .tech-item {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            color: #a8b5ff;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .tech-item:hover {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .project-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .action-btn.secondary {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        
+        .action-btn.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            margin-bottom: 80px;
+        }
+        
+        .gallery h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Navigation Buttons */
+        .project-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+            border-top: 1px solid #333;
+        }
+        
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            background: #2a2a2a;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-btn-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+        
+        .nav-btn-title {
+            font-weight: 600;
+        }
+        
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+        }
+        
+        .back-button svg {
+            display: block;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+            }
+            
+            .project-hero {
+                height: 60vh;
+            }
+            
+            .hero-content {
+                padding: 40px 20px;
+            }
+            
+            .project-content {
+                padding: 40px 20px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .project-meta {
+                gap: 20px;
+            }
+            
+            .project-navigation {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-button {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="portfolio.html" class="logo">Bruno Zoller</a>
+            <ul class="nav-links">
+                <li><a href="portfolio.html#home">Home</a></li>
+                <li><a href="portfolio.html#about">About</a></li>
+                <li><a href="portfolio.html#skills">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="portfolio.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero" id="projectHero">
+        <div class="hero-content">
+            <div class="project-category" id="projectCategory"></div>
+            <h1 class="project-title" id="projectTitle"></h1>
+            <p class="project-subtitle" id="projectSubtitle"></p>
+            <div class="project-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Year</span>
+                    <span class="meta-value" id="projectYear"></span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Status</span>
+                    <span class="meta-value" id="projectStatus"></span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value" id="projectCategoryMeta"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Content -->
+    <section class="project-content">
+        <div class="content-grid">
+            <div class="main-content">
+                <h2>Project Overview</h2>
+                <div id="projectDescription"></div>
+            </div>
+            <div class="sidebar">
+                <h3>Technologies Used</h3>
+                <div class="tech-list" id="techList"></div>
+                <div class="project-actions" id="projectActions"></div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery" id="gallerySection">
+            <h2>Project Gallery</h2>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- Project Navigation -->
+    <section class="project-navigation">
+        <a href="projects.html" class="nav-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="nav-btn-text">
+                <span class="nav-btn-label">Back to</span>
+                <span class="nav-btn-title">All Projects</span>
+            </div>
+        </a>
+        <div id="nextProject"></div>
+    </section>
+
+    <!-- Back Button -->
+    <button class="back-button" onclick="window.history.back()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </button>
+
+    <script src="projects-data.js"></script>
+    <script>
+        // Get project ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+
+        // Find project data
+        const project = projectsData.find(p => p.id === projectId);
+
+        if (project) {
+            // Update page title
+            document.title = `${project.title} - Bruno Zoller`;
+
+            // Populate hero section
+            document.getElementById('projectHero').style.backgroundImage = `url('${project.image}')`;
+            document.getElementById('projectCategory').textContent = project.category;
+            document.getElementById('projectTitle').textContent = project.title;
+            document.getElementById('projectSubtitle').textContent = project.shortDescription;
+            document.getElementById('projectYear').textContent = project.year;
+            document.getElementById('projectStatus').textContent = project.status;
+            document.getElementById('projectCategoryMeta').textContent = project.category;
+
+            // Populate description with proper formatting
+            const descriptionElement = document.getElementById('projectDescription');
+            const paragraphs = project.fullDescription.split('\n\n');
+            descriptionElement.innerHTML = paragraphs.map(p => {
+                if (p.trim().startsWith('•')) {
+                    // Convert bullet points to HTML list
+                    const items = p.split('\n').filter(item => item.trim().startsWith('•'));
+                    return `<ul>${items.map(item => `<li>${item.replace('•', '').trim()}</li>`).join('')}</ul>`;
+                } else {
+                    return `<p>${p}</p>`;
+                }
+            }).join('');
+
+            // Populate technologies
+            const techList = document.getElementById('techList');
+            techList.innerHTML = project.technologies.map(tech => 
+                `<div class="tech-item">${tech}</div>`
+            ).join('');
+
+            // Populate action buttons
+            const actionsContainer = document.getElementById('projectActions');
+            let actionsHTML = '';
+            if (project.demoLink !== '#') {
+                actionsHTML += `<a href="${project.demoLink}" class="action-btn" target="_blank">Live Demo</a>`;
+            }
+            if (project.githubLink !== '#') {
+                actionsHTML += `<a href="${project.githubLink}" class="action-btn secondary" target="_blank">View Code</a>`;
+            }
+            actionsContainer.innerHTML = actionsHTML;
+
+            // Populate gallery
+            if (project.gallery && project.gallery.length > 0) {
+                const galleryGrid = document.getElementById('galleryGrid');
+                galleryGrid.innerHTML = project.gallery.map(image => 
+                    `<div class="gallery-item" style="background-image: url('${image}')"></div>`
+                ).join('');
+            } else {
+                document.getElementById('gallerySection').style.display = 'none';
+            }
+
+            // Find next project
+            const currentIndex = projectsData.findIndex(p => p.id === projectId);
+            const nextIndex = (currentIndex + 1) % projectsData.length;
+            const nextProject = projectsData[nextIndex];
+            
+            if (nextProject && nextProject.id !== projectId) {
+                document.getElementById('nextProject').innerHTML = `
+                    <a href="project.html?id=${nextProject.id}" class="nav-btn">
+                        <div class="nav-btn-text">
+                            <span class="nav-btn-label">Next Project</span>
+                            <span class="nav-btn-title">${nextProject.title}</span>
+                        </div>
+                        <span>→</span>
+                    </a>
+                `;
+            }
+        } else {
+            // Project not found, redirect to projects page
+            window.location.href = 'projects.html';
+        }
+
+        // Gallery lightbox functionality
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imageUrl = this.style.backgroundImage.slice(5, -2);
+                window.open(imageUrl, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
